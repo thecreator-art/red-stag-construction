@@ -4,6 +4,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { ParallaxHero } from '@/components/ui/ParallaxHero';
 import { TrustBadge } from '@/components/ui/TrustBadge';
+import projectsData from '@/data/projects.json';
 import type { ProService } from '@/data/proServices';
 
 const BASE_URL = 'https://redstagcc.com';
@@ -35,20 +36,13 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
     },
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: service.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  };
+  const projects = (service.projects ?? [])
+    .map((slug) => projectsData.find((project) => project.slug === slug))
+    .filter((project): project is (typeof projectsData)[number] => Boolean(project));
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <ParallaxHero
         imageSrc={service.heroImage}
@@ -119,6 +113,7 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
       </section>
 
       {/* Fees */}
+      {service.fees && service.fees.length > 0 ? (
       <section className="bg-navy-deep px-6 py-16 text-white md:px-12 md:py-24" id="fees">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl font-bold text-white md:text-4xl">{service.feesHeading}</h2>
@@ -133,7 +128,7 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
                 </tr>
               </thead>
               <tbody>
-                {service.fees.map((fee) => (
+                {(service.fees ?? []).map((fee) => (
                   <tr key={fee.item} className="border-t border-white/10 align-top">
                     <td className="px-5 py-4 font-semibold text-white">{fee.item}</td>
                     <td className="px-5 py-4 font-bold text-white">{fee.range}</td>
@@ -144,7 +139,7 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
             </table>
           </div>
           <ul className="mt-8 max-w-3xl space-y-3 text-sm leading-6 text-gray-300">
-            {service.feesNotes.map((note) => (
+            {(service.feesNotes ?? []).map((note) => (
               <li key={note.slice(0, 40)} className="flex gap-3">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent-red" />
                 <span>{note}</span>
@@ -153,6 +148,7 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
           </ul>
         </div>
       </section>
+      ) : null}
 
       {/* Process */}
       <section className="bg-white px-6 py-16 md:px-12 md:py-24">
@@ -189,8 +185,45 @@ export const ProServicePage = ({ service }: { service: ProService }) => {
         </div>
       </section>
 
+      {/* Selected work */}
+      {projects.length > 0 ? (
+        <section className="bg-white px-6 py-16 md:px-12 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl font-bold md:text-4xl">Selected work</h2>
+              <Link href="/our-work" className="text-sm font-bold uppercase tracking-[0.18em] text-navy-deep underline decoration-accent-red underline-offset-4">
+                View all projects
+              </Link>
+            </div>
+            <div className={`mt-10 grid gap-6 sm:grid-cols-2 ${projects.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+              {projects.map((project) => (
+                <Link key={project.slug} href={`/projects/${project.slug}`} className="group block">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep">
+                    <img
+                      src={project.coverImage}
+                      alt={project.coverAlt}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {'rendering' in project && project.rendering ? (
+                      <span className="absolute left-3 top-3 bg-navy-deep/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+                        Rendering
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-4 font-serif text-xl font-bold text-text-dark group-hover:text-accent-red">{project.title}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-text-body">
+                    {project.category} · {project.location}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* FAQ */}
-      <section className="bg-white px-6 py-16 md:px-12 md:py-24">
+      <section className="border-t border-[#e2dbcf] bg-warm-white px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl font-bold md:text-4xl">{service.name} questions</h2>
           <div className="mt-8">

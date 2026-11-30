@@ -36,13 +36,15 @@ export const ContactForm = ({ className = '' }: { className?: string }) => {
           <label htmlFor="projectType" className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 border-l-2 border-accent-red pl-2">Project Type</label>
           <select required id="projectType" name="projectType" data-label="Project Type" className="w-full bg-navy-deep border border-gray-700 text-gray-200 px-4 py-3 focus:outline-none focus:border-accent-red focus:ring-2 focus:ring-accent-red/20 transition-colors appearance-none">
             <option value="">Select Project Type</option>
-            <option value="Bathroom Remodel">Bathroom Remodel</option>
-            <option value="Kitchen Remodel">Kitchen Remodel</option>
-            <option value="ADU Construction">ADU Construction</option>
             <option value="Custom Home">Custom Home Build</option>
+            <option value="Major Renovation">Major Renovation or Whole House Remodel</option>
+            <option value="Ground Up Development">Ground Up Construction or Development</option>
+            <option value="Architectural Restoration">Architectural Restoration or Custom Millwork</option>
+            <option value="Construction Management">Construction or Project Management</option>
             <option value="Home Addition">Home Addition</option>
-            <option value="General Contracting">General Contracting</option>
-            <option value="Other">Other Design-Build</option>
+            <option value="ADU Construction">ADU Construction</option>
+            <option value="Kitchen or Bathroom Remodel">Kitchen or Bathroom Remodel</option>
+            <option value="Other">Other</option>
           </select>
           <p data-error-for="projectType" hidden className="mt-2 text-sm text-accent-red" />
         </div>

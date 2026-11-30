@@ -16,10 +16,13 @@ export interface ProService {
   scope: { title: string; text: string }[];
   clientsHeading: string;
   clients: { title: string; text: string }[];
-  feesHeading: string;
-  feesIntro: string;
-  fees: { item: string; range: string; basis: string }[];
-  feesNotes: string[];
+  /** Fee section is optional. New pages carry no prices unless the client approves figures. */
+  feesHeading?: string;
+  feesIntro?: string;
+  fees?: { item: string; range: string; basis: string }[];
+  feesNotes?: string[];
+  /** Slugs from src/data/projects.json shown as a photo strip. */
+  projects?: string[];
   processHeading: string;
   process: { title: string; text: string }[];
   localHeading: string;
@@ -203,11 +206,12 @@ export const constructionManagement: ProService = {
   related: [
     { label: 'Development Services', href: '/real-estate-development-los-angeles' },
     { label: 'General Contracting', href: '/general-contractor-los-angeles' },
+    { label: 'Luxury Home Building', href: '/luxury-home-builder-los-angeles' },
     { label: 'Custom Home Building', href: '/custom-home-builder-los-angeles' },
-    { label: 'ADU Construction', href: '/adu-contractor-los-angeles' },
-    { label: 'Pricing Benchmarks', href: '/pricing' },
+    { label: 'Major Renovations', href: '/luxury-home-remodeling-los-angeles' },
     { label: 'Licenses and Insurance', href: '/licenses-insurance' },
   ],
+  projects: ['western', 'sunset-plaza-drive', 'brooklawn-drive'],
   closingHeadline: 'Send us your drawings',
   closingText:
     'Tell us the address, what you are building and where the plans stand. We will review them and come back with the questions a builder should be asking at this stage.',
@@ -390,13 +394,461 @@ export const developmentServices: ProService = {
   ],
   related: [
     { label: 'Construction Management', href: '/construction-management-los-angeles' },
+    { label: 'Luxury Home Building', href: '/luxury-home-builder-los-angeles' },
     { label: 'Custom Home Building', href: '/custom-home-builder-los-angeles' },
-    { label: 'ADU Construction', href: '/adu-contractor-los-angeles' },
-    { label: 'Home Additions', href: '/home-addition-contractor-los-angeles' },
-    { label: 'Pricing Benchmarks', href: '/pricing' },
+    { label: 'Major Renovations', href: '/luxury-home-remodeling-los-angeles' },
+    { label: 'Architectural Restoration', href: '/architectural-restoration-los-angeles' },
     { label: 'For Architects', href: '/for-architects' },
   ],
+  projects: ['coming-soon', 'brooklawn-drive', 'woodrow-willson-drive'],
   closingHeadline: 'Start with the address',
   closingText:
     'Send us the property address and what you have in mind. We will tell you what we would look at first and what a feasibility study for that lot would cover.',
+};
+
+export const luxuryHomeBuilder: ProService = {
+  slug: 'luxury-home-builder-los-angeles',
+  name: 'Luxury Home Building',
+  h1: 'Luxury Home Builder in Los Angeles, CA',
+  metaTitle: 'Luxury Home Builder Los Angeles | Red Stag Construction',
+  metaDescription:
+    'Luxury home builder in Los Angeles since 2011. Estates, hillside homes and large residences built by one licensed design-build team. CSLB #964664.',
+  heroImage: '/images/gallery/sunset-plaza-drive/exterior.jpg',
+  heroAlt: 'Rear of a white two-story house with a lawn, hedges and a swimming pool',
+  heroSubline:
+    'Estates, hillside residences and full-property projects, built by one licensed team from the first budget to the final walk-through.',
+  answer: [
+    'Red Stag builds and rebuilds large, high-finish homes in Los Angeles. That means estates, hillside residences and full-property projects where the house, the pool, the grounds and the interiors are delivered under one contract.',
+    'We have held California contractor license #964664 since 2011, with B General Building, C-6 Cabinet, Millwork and Finish Carpentry, and C-36 Plumbing classifications. Most of this work starts with an architect’s drawings and a site with its own rules: a slope, a view, a design review board or a neighbor a few feet away. Our job is to price the design honestly, carry it through permits and build it to the level the drawings call for.',
+  ],
+  scopeHeading: 'What we build',
+  scope: [
+    {
+      title: 'Estates and large residences',
+      text: 'New houses and full rebuilds where structure, envelope, systems and finishes are all in play, coordinated by one superintendent and one project manager.',
+    },
+    {
+      title: 'Hillside and view lots',
+      text: 'Homes on sloped sites that need soils reports, deep foundations, retaining walls and careful staging on narrow streets.',
+    },
+    {
+      title: 'Pools, terraces and grounds',
+      text: 'Pools, decks, outdoor kitchens, site walls, gates and planting areas built in step with the house so the property finishes as one piece.',
+    },
+    {
+      title: 'Interior architecture and millwork',
+      text: 'Paneling, built-in cabinetry, stairs, stone and tile, carried out under our own finish carpentry classification and by trades we know well.',
+    },
+    {
+      title: 'Rooms with a single purpose',
+      text: 'Home theatres, bars, dressing rooms, wine storage and offices. Each one needs its own mix of acoustics, lighting, ventilation and cabinetry.',
+    },
+    {
+      title: 'Permits and approvals',
+      text: 'Plan check, hillside and grading clearances, design review and homeowner association submittals, handled alongside your architect.',
+    },
+  ],
+  clientsHeading: 'Who we build for',
+  clients: [
+    {
+      title: 'Owners building a long-term home',
+      text: 'You are investing in a house you plan to keep. You want one accountable builder and a clear view of where the money is going.',
+    },
+    {
+      title: 'Architects and interior designers',
+      text: 'You need a contractor who reads the drawings closely, asks questions early and protects the design intent through construction.',
+    },
+    {
+      title: 'Buyers planning work before they move in',
+      text: 'You have closed on a property, or are about to, and want the renovation or rebuild scoped and priced before you commit to a schedule.',
+    },
+    {
+      title: 'Owners’ representatives and business managers',
+      text: 'You manage a project on someone else’s behalf and need organized reporting, documented changes and a single point of contact.',
+    },
+  ],
+  processHeading: 'How a project of this size runs',
+  process: [
+    {
+      title: 'First meeting and site walk',
+      text: 'We walk the property with you and your architect, read whatever drawings and reports exist, and talk through scope, timing and budget.',
+    },
+    {
+      title: 'Preconstruction',
+      text: 'We estimate the design by trade as it develops, point out the items that carry the most cost and schedule risk, and look for alternatives where the number needs to move.',
+    },
+    {
+      title: 'Permits and procurement',
+      text: 'While plans are in plan check we bid the trades and place early orders for long lead items such as windows, stone and electrical gear.',
+    },
+    {
+      title: 'Construction',
+      text: 'A superintendent runs the site daily. You get regular meetings, progress photos and budget updates, and changes are priced and approved in writing before work proceeds.',
+    },
+    {
+      title: 'Closeout',
+      text: 'Final inspections, a punch list walked with you and your design team, and a handover package with warranties, manuals and finish schedules.',
+    },
+  ],
+  localHeading: 'What shapes a large home in Los Angeles',
+  local: [
+    {
+      title: 'Hillside rules',
+      text: 'The City of Los Angeles Baseline Hillside Ordinance limits floor area, height and grading on hillside lots. It affects what can be built well before design is finished.',
+    },
+    {
+      title: 'Size limits on flat lots',
+      text: 'The Baseline Mansionization Ordinance caps house size in many single family zones in the City of Los Angeles, so floor area has to be checked against the lot early.',
+    },
+    {
+      title: 'More than one building department',
+      text: 'Beverly Hills, Malibu, Calabasas and Hidden Hills are separate cities with their own building departments and review steps. Many gated communities add an architectural committee of their own.',
+    },
+    {
+      title: 'Coast and utilities',
+      text: 'Property in the coastal zone can need a coastal development permit. A new or larger electrical service from the Los Angeles Department of Water and Power is requested early because it can take many months.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'What kinds of luxury homes does Red Stag build?',
+      answer:
+        'Estates, hillside homes and large residences across Los Angeles, both new construction and full rebuilds of existing houses. Our portfolio includes whole-property renovations with pools, home theatres and custom millwork.',
+    },
+    {
+      question: 'Do you work with my architect and designer?',
+      answer:
+        'Yes. Most of our larger projects are designed by an outside architect and interior designer. We join during design to price the drawings, then build from them. We can also run a project as design-build under one contract.',
+    },
+    {
+      question: 'How long does a luxury home take to build?',
+      answer:
+        'It depends on size, site and approvals. Our published 2026 benchmark for a ground up custom home in Los Angeles is 10 to 16 months of construction, and design and permits come before that. A hillside lot or a design review board adds time.',
+    },
+    {
+      question: 'What does a project like this cost?',
+      answer:
+        'Cost is set by the size of the house, the site, the structure it needs and the level of finish. We price your actual drawings by trade instead of quoting a number per square foot over the phone. Our pricing page lists the benchmarks we publish.',
+    },
+    {
+      question: 'Is Red Stag licensed and insured for work at this scale?',
+      answer:
+        'Yes. Red Stag holds California contractor license #964664, active since 2011, and carries general liability insurance and workers’ compensation. Certificates are available on request.',
+    },
+    {
+      question: 'Which areas do you cover?',
+      answer:
+        'Greater Los Angeles and the San Fernando Valley, including Beverly Hills, Bel Air, Brentwood, Pacific Palisades, Malibu, the Hollywood Hills, Studio City, Encino, Calabasas and Hidden Hills.',
+    },
+  ],
+  related: [
+    { label: 'Custom Home Building', href: '/custom-home-builder-los-angeles' },
+    { label: 'Major Renovations', href: '/luxury-home-remodeling-los-angeles' },
+    { label: 'Architectural Restoration', href: '/architectural-restoration-los-angeles' },
+    { label: 'Development Services', href: '/real-estate-development-los-angeles' },
+    { label: 'Construction Management', href: '/construction-management-los-angeles' },
+    { label: 'Our Work', href: '/our-work' },
+  ],
+  projects: ['sunset-plaza-drive', 'kings-rd', 'brooklawn-drive', 'woodrow-willson-drive'],
+  closingHeadline: 'Tell us about the property',
+  closingText:
+    'Send the address, where the design stands and who is on your team so far. We will come back with questions and a time to walk the site.',
+};
+
+export const luxuryRemodeling: ProService = {
+  slug: 'luxury-home-remodeling-los-angeles',
+  name: 'Major Renovations',
+  h1: 'Luxury Home Remodeling in Los Angeles, CA',
+  metaTitle: 'Luxury Home Remodeling Los Angeles | Red Stag Construction',
+  metaDescription:
+    'Whole house remodels and major renovations of high-end Los Angeles homes. Structure, systems, interiors and grounds under one licensed team. CSLB #964664.',
+  heroImage: '/images/gallery/kings-rd/living-2.jpg',
+  heroAlt: 'Living room with arched steel windows, built-in shelving and a green sectional sofa',
+  heroSubline:
+    'Whole house renovations where structure, systems, interiors and grounds are rebuilt together, by one licensed design-build team.',
+  answer: [
+    'A major renovation takes an existing house back as far as it needs to go and rebuilds it as one project: floor plan, structure, wiring, plumbing, heating and cooling, windows, finishes and the outdoor spaces around it. Red Stag takes on this kind of whole house work across Los Angeles.',
+    'We are a licensed general contractor, California license #964664, active since 2011. We still build kitchens and bathrooms, but usually as part of a larger scope. If you are changing most of the house, it is worth planning and pricing it as a single job with one team responsible for the result.',
+  ],
+  scopeHeading: 'What a major renovation covers',
+  scope: [
+    {
+      title: 'Whole house remodels',
+      text: 'Every room, planned and built in one sequence, so trades are not working over each other’s finished work.',
+    },
+    {
+      title: 'Structural changes and additions',
+      text: 'Opening floor plans, adding beams, raising ceilings, adding a second story or extending the footprint, with engineering and permits to match.',
+    },
+    {
+      title: 'New systems',
+      text: 'Electrical service and panels, plumbing, heating and cooling, low voltage wiring, lighting control and audio video rough-in.',
+    },
+    {
+      title: 'Kitchens, baths and primary suites',
+      text: 'Built as part of the whole scope, with stone, tile, plumbing fixtures and cabinetry coordinated across the house.',
+    },
+    {
+      title: 'Interior finish and millwork',
+      text: 'Paneling, built-ins, doors, stairs, flooring, plaster and paint, carried out to the designer’s finish schedule.',
+    },
+    {
+      title: 'Exterior, pool and landscape construction',
+      text: 'Windows and doors, roofing, stucco, decks, pools, site walls and paving, finished together with the interior.',
+    },
+  ],
+  clientsHeading: 'Who this is for',
+  clients: [
+    {
+      title: 'Owners of a house with good bones and dated everything else',
+      text: 'The location and the lot are right. The layout, systems and finishes are not. You want it done once and done properly.',
+    },
+    {
+      title: 'Buyers renovating before move-in',
+      text: 'You want the work scoped, permitted and built while the house is empty, with a schedule you can plan a move around.',
+    },
+    {
+      title: 'Designers with a full-house scope',
+      text: 'You have a complete interior package and need a builder who can deliver it without thinning out the details.',
+    },
+    {
+      title: 'Owners adding space',
+      text: 'You are adding a wing, a second story or a pool house and want the new work to read as part of the original house.',
+    },
+  ],
+  processHeading: 'How a whole house renovation runs',
+  process: [
+    {
+      title: 'Walk the house',
+      text: 'We look at the structure, the systems and the site, and review any drawings you have. You hear what we see as the main unknowns.',
+    },
+    {
+      title: 'Investigation and budget',
+      text: 'Where it helps, we open selected areas to see framing, wiring and plumbing before pricing. The estimate is broken down by trade.',
+    },
+    {
+      title: 'Design coordination and permits',
+      text: 'We work with your architect, engineer and designer through plan check and any review board, and bid the trades in parallel.',
+    },
+    {
+      title: 'Construction',
+      text: 'Protection, demolition, structure, rough systems, inspections, then finishes. A superintendent is on site and changes are approved in writing before they are built.',
+    },
+    {
+      title: 'Punch list and handover',
+      text: 'We walk the house with you and your designer, complete the list, and hand over warranties, manuals and finish information.',
+    },
+  ],
+  localHeading: 'Renovating an older Los Angeles house',
+  local: [
+    {
+      title: 'Asbestos survey before demolition',
+      text: 'South Coast Air Quality Management District Rule 1403 requires an asbestos survey before demolition or renovation work, and proper handling if any is found.',
+    },
+    {
+      title: 'Lead-safe work in pre-1978 homes',
+      text: 'Federal Renovation, Repair and Painting rules apply to homes built before 1978, which covers a large share of the housing in Los Angeles.',
+    },
+    {
+      title: 'Preservation zones',
+      text: 'The City of Los Angeles has more than 30 Historic Preservation Overlay Zones. Exterior changes to a house inside one go through an added review.',
+    },
+    {
+      title: 'Permits by city',
+      text: 'Work in the City of Los Angeles is permitted through the Department of Building and Safety. Beverly Hills, West Hollywood, Santa Monica, Malibu and Calabasas each run their own.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'What counts as a major renovation?',
+      answer:
+        'A project that changes most of the house at once: layout, structure, systems and finishes, often with exterior and landscape work. It is planned, permitted and built as a single job instead of room by room.',
+    },
+    {
+      question: 'Do you still take kitchen and bathroom remodels?',
+      answer:
+        'Yes, and we build many of them. Most are part of a larger renovation. For a single room, tell us the scope and we will let you know if we are the right fit.',
+    },
+    {
+      question: 'Can we live in the house during the work?',
+      answer:
+        'For a whole house renovation, usually not. With utilities off and most rooms open, living elsewhere is safer and lets the work move faster. For a phased project we plan around which parts of the house stay in use.',
+    },
+    {
+      question: 'How long does a whole house remodel take?',
+      answer:
+        'It depends on size, structural changes and approvals. Design and permits come first, and construction on a full renovation typically runs many months. We give you a schedule tied to your drawings, not a generic estimate.',
+    },
+    {
+      question: 'What does a major renovation cost?',
+      answer:
+        'The age and condition of the house, structural changes, new systems and the finish level set the price. We estimate from your drawings and a site investigation, broken down by trade. Our pricing page lists the benchmarks we publish.',
+    },
+    {
+      question: 'Do you handle the permits?',
+      answer:
+        'Yes. We prepare and submit for building permits with your architect and engineer, respond to plan check corrections and schedule inspections through final sign-off.',
+    },
+  ],
+  related: [
+    { label: 'Luxury Home Building', href: '/luxury-home-builder-los-angeles' },
+    { label: 'Architectural Restoration', href: '/architectural-restoration-los-angeles' },
+    { label: 'Custom Home Building', href: '/custom-home-builder-los-angeles' },
+    { label: 'Home Additions', href: '/home-addition-contractor-los-angeles' },
+    { label: 'Construction Management', href: '/construction-management-los-angeles' },
+    { label: 'Our Work', href: '/our-work' },
+  ],
+  projects: ['kings-rd', 'sunset-plaza-drive', 'woodrow-willson-drive', 'park-oak'],
+  closingHeadline: 'Start with a walk-through',
+  closingText:
+    'Tell us about the house and what you want to change. We will set a time to walk it with you and your design team.',
+};
+
+export const architecturalRestoration: ProService = {
+  slug: 'architectural-restoration-los-angeles',
+  name: 'Architectural Restoration',
+  h1: 'Architectural Restoration and Custom Craftsmanship in Los Angeles',
+  metaTitle: 'Architectural Restoration Los Angeles | Red Stag Construction',
+  metaDescription:
+    'Restoration of period homes and older buildings in Los Angeles, with custom millwork, stone, plaster and metalwork. Licensed since 2011. CSLB #964664.',
+  heroImage: '/images/gallery/kings-rd/front.jpg',
+  heroAlt: 'Spanish style house with a red tile roof, arched openings and a lit terrace at dusk',
+  heroSubline:
+    'Period houses and older buildings brought back with the right materials and trades, and updated quietly for how people live now.',
+  answer: [
+    'Architectural restoration means repairing and rebuilding an older house or building so it keeps its character: the proportions, the materials and the details that made it worth saving. Red Stag does this work in Los Angeles alongside the custom millwork, stone, plaster and metalwork it depends on.',
+    'Our California license, #964664, has been active since 2011 and includes the C-6 classification for cabinet, millwork and finish carpentry. Restoration is slower and more exact than new construction. It rewards a builder who documents what is there before touching it and who knows which trades can match it.',
+  ],
+  scopeHeading: 'What the work includes',
+  scope: [
+    {
+      title: 'Period house restoration',
+      text: 'Spanish, Mediterranean, Tudor, Craftsman and midcentury houses repaired and rebuilt with attention to original proportions, rooflines and openings.',
+    },
+    {
+      title: 'Custom millwork and cabinetry',
+      text: 'Paneling, built-in shelving, dressing rooms, bars, doors and stair parts, shop drawn and built to suit the house.',
+    },
+    {
+      title: 'Stone, tile and plaster',
+      text: 'Slab stone, hand-set tile and smooth or textured plaster, matched to what exists or designed to sit comfortably beside it.',
+    },
+    {
+      title: 'Windows, doors and ironwork',
+      text: 'Steel and wood windows repaired or replicated, with railings, gates and hardware made to fit the period.',
+    },
+    {
+      title: 'Adaptive reuse',
+      text: 'Older brick and timber buildings opened up for new use while the original walls, trusses and skylights stay on show.',
+    },
+    {
+      title: 'Modern systems, kept out of sight',
+      text: 'New wiring, plumbing, heating and cooling, lighting and audio video routed so they do not interrupt the architecture.',
+    },
+  ],
+  clientsHeading: 'Who this is for',
+  clients: [
+    {
+      title: 'Owners of a period home',
+      text: 'You bought the house for its character and want the work to respect it, including the parts no one will notice unless they are done badly.',
+    },
+    {
+      title: 'Architects and designers on older properties',
+      text: 'You need a builder who will investigate before demolition, flag conflicts with the drawings and bring the right specialty trades.',
+    },
+    {
+      title: 'Owners of an older commercial or loft building',
+      text: 'You want the brick, timber and volume kept, with the structure and systems brought up to what the new use requires.',
+    },
+    {
+      title: 'Owners who want one custom element done well',
+      text: 'A library, a stair, a bar or a paneled room, designed with your architect and built by people who do this every week.',
+    },
+  ],
+  processHeading: 'How restoration work runs',
+  process: [
+    {
+      title: 'Document what exists',
+      text: 'Photographs, measurements and notes on original materials and details before anything is removed.',
+    },
+    {
+      title: 'Investigate',
+      text: 'Selective openings to see structure, wiring and plumbing, so the scope and estimate reflect the building as it is.',
+    },
+    {
+      title: 'Plan and approvals',
+      text: 'Drawings with your architect, samples and mock-ups for key finishes, and any preservation review the property needs.',
+    },
+    {
+      title: 'Build',
+      text: 'Protection of what stays, careful removal, structural and systems work, then finish trades in sequence with a superintendent on site.',
+    },
+    {
+      title: 'Finish and record',
+      text: 'A walk-through with you and your design team, followed by a record of finishes, sources and care information for the house.',
+    },
+  ],
+  localHeading: 'Preservation rules in Los Angeles',
+  local: [
+    {
+      title: 'Historic Preservation Overlay Zones',
+      text: 'The City of Los Angeles has more than 30 of these districts. Exterior work on a house inside one is reviewed against that district’s preservation plan.',
+    },
+    {
+      title: 'Historic-Cultural Monuments',
+      text: 'Individually designated buildings are overseen by the city’s Office of Historic Resources and the Cultural Heritage Commission, which review proposed changes.',
+    },
+    {
+      title: 'The Mills Act',
+      text: 'Los Angeles runs a Mills Act program in which owners of qualifying historic properties can receive property tax relief in return for a contract to maintain and restore them.',
+    },
+    {
+      title: 'California Historical Building Code',
+      text: 'Qualified historical buildings can use this state code, which allows alternative ways to meet safety requirements while keeping original features.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'What is the difference between restoration and remodeling?',
+      answer:
+        'Remodeling changes a house to suit new tastes. Restoration repairs and rebuilds it so the original character stays intact, using matching materials and methods where they matter. Many projects combine the two.',
+    },
+    {
+      question: 'Does my house have to be officially historic?',
+      answer:
+        'No. Most period homes we work on have no designation. The same care applies to any house whose original architecture is worth keeping.',
+    },
+    {
+      question: 'Do you build custom millwork yourselves?',
+      answer:
+        'Our license includes the C-6 classification for cabinet, millwork and finish carpentry. We build and install finish carpentry and work with specialist shops for larger cabinetry packages, all from approved shop drawings.',
+    },
+    {
+      question: 'Can modern systems be added without spoiling an old house?',
+      answer:
+        'In most cases, yes. It takes planning: routes for ducts, pipes and wiring are worked out before walls are opened, and equipment is placed where it does not show.',
+    },
+    {
+      question: 'Will a preservation review slow my project down?',
+      answer:
+        'It adds a step. If the property is in a Historic Preservation Overlay Zone or is a designated monument, exterior changes are reviewed before permits are issued. We prepare for that with your architect at the start.',
+    },
+    {
+      question: 'What does restoration cost?',
+      answer:
+        'It depends on the condition of the building, how much original material can be kept and the level of custom work. We price it after a site investigation and from your drawings, broken down by trade.',
+    },
+  ],
+  related: [
+    { label: 'Major Renovations', href: '/luxury-home-remodeling-los-angeles' },
+    { label: 'Luxury Home Building', href: '/luxury-home-builder-los-angeles' },
+    { label: 'Custom Home Building', href: '/custom-home-builder-los-angeles' },
+    { label: 'Construction Management', href: '/construction-management-los-angeles' },
+    { label: 'For Architects', href: '/for-architects' },
+    { label: 'Our Work', href: '/our-work' },
+  ],
+  projects: ['kings-rd', 'western', 'sunset-plaza-drive'],
+  closingHeadline: 'Tell us about the building',
+  closingText:
+    'Send the address, a few photographs and what you know of its history. We will follow up with questions and a time to see it.',
 };

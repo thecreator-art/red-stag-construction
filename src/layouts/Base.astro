@@ -24,9 +24,9 @@ interface Props {
 }
 
 const SITE = 'https://redstagcc.com';
-const DEFAULT_TITLE = 'Construction Company & General Contractor in Los Angeles, CA | Red Stag Construction';
+const DEFAULT_TITLE = 'Luxury Home Builder & General Contractor in Los Angeles, CA | Red Stag Construction';
 const DEFAULT_DESCRIPTION =
-  'Licensed general contractor in Los Angeles since 2011. Custom homes, ADUs, kitchen & bathroom remodels, home additions, hardscape & fencing. Serving Beverly Hills, Bel Air, Malibu & all of LA.';
+  'Luxury home builder and licensed general contractor in Los Angeles since 2011. Custom homes, major renovations, restoration and ground up development. CSLB #964664.';
 const DEFAULT_OG_IMAGE = `${SITE}/images/og-default.jpg`;
 
 const { meta = {} } = Astro.props;
@@ -46,7 +46,7 @@ const robots =
 const geoImageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ImageObject',
-  name: 'Red Stag Construction — 3211 Cahuenga Boulevard West, STE 207, Los Angeles, CA 90068',
+  name: 'Red Stag Construction, 3211 Cahuenga Boulevard West, STE 207, Los Angeles, CA 90068',
   contentUrl: `${SITE}/images/projects/trousdale-after.jpg`,
   url: SITE,
   contentLocation: {

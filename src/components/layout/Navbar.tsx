@@ -5,62 +5,50 @@ import { SearchBox } from '../search/SearchBox';
 // Static markup. Open/closed and scrolled states are data attributes toggled
 // by src/scripts/site.ts ([data-nav]); Tailwind group-data variants do the rest.
 
+// The work Red Stag leads with.
 const services = [
   {
-    name: 'Kitchen Remodel',
-    slug: '/kitchen-remodel-los-angeles',
-    description: 'Full gut remodels, layout changes, cabinetry, and finish work.'
+    name: 'Luxury Home Building',
+    slug: '/luxury-home-builder-los-angeles',
+    description: 'Estates, hillside homes and large residences.'
   },
   {
-    name: 'Bathroom Remodel',
-    slug: '/bathroom-remodel-los-angeles',
-    description: 'Walk-in showers, tile, plumbing updates, and fixture installs.'
-  },
-  {
-    name: 'ADU Construction',
-    slug: '/adu-contractor-los-angeles',
-    description: 'Detached ADUs, garage conversions, plans, permits, and build-out.'
-  },
-  {
-    name: 'Custom Home Build',
+    name: 'Custom Homes',
     slug: '/custom-home-builder-los-angeles',
-    description: 'Ground-up homes for hillside, estate, and infill properties.'
+    description: 'Ground up homes for hillside, estate and infill lots.'
   },
   {
-    name: 'Home Addition',
-    slug: '/home-addition-contractor-los-angeles',
-    description: 'Room additions, second stories, and square-footage expansions.'
-  },
-  {
-    name: 'General Contracting',
-    slug: '/general-contractor-los-angeles',
-    description: 'Whole-home scopes managed under one licensed design-build team.'
-  },
-  {
-    name: 'Construction Management',
-    slug: '/construction-management-los-angeles',
-    description: 'Budgets, bids, permits, schedule, and daily site supervision.'
+    name: 'Major Renovations',
+    slug: '/luxury-home-remodeling-los-angeles',
+    description: 'Whole house remodels: structure, systems, interiors.'
   },
   {
     name: 'Development Services',
     slug: '/real-estate-development-los-angeles',
-    description: 'Feasibility, entitlements, design team, and ground-up delivery.'
+    description: 'Feasibility, entitlements and ground up delivery.'
   },
   {
-    name: 'Hardscaping',
-    slug: '/hardscape-contractor-los-angeles',
-    description: 'Driveways, retaining walls, patios, pool decks, and concrete.'
+    name: 'Architectural Restoration',
+    slug: '/architectural-restoration-los-angeles',
+    description: 'Period homes, custom millwork and craftsmanship.'
   },
   {
-    name: 'Fencing and Gates',
-    slug: '/fence-company-los-angeles',
-    description: 'Privacy fencing, iron gates, motors, and access control systems.'
+    name: 'Construction Management',
+    slug: '/construction-management-los-angeles',
+    description: 'Budgets, bids, permits, schedule and supervision.'
   },
-  {
-    name: 'Window Replacement',
-    slug: '/window-replacement-los-angeles',
-    description: 'Title 24-compliant replacement windows with clean installation.'
-  }
+];
+
+// Still offered, usually as part of a larger scope.
+const moreServices = [
+  { name: 'General Contracting', slug: '/general-contractor-los-angeles' },
+  { name: 'Home Additions', slug: '/home-addition-contractor-los-angeles' },
+  { name: 'ADUs', slug: '/adu-contractor-los-angeles' },
+  { name: 'Kitchens', slug: '/kitchen-remodel-los-angeles' },
+  { name: 'Bathrooms', slug: '/bathroom-remodel-los-angeles' },
+  { name: 'Hardscape', slug: '/hardscape-contractor-los-angeles' },
+  { name: 'Fencing and Gates', slug: '/fence-company-los-angeles' },
+  { name: 'Windows', slug: '/window-replacement-los-angeles' },
 ];
 
 const cities = [
@@ -136,17 +124,30 @@ export const Navbar = () => {
                   className="w-[920px] max-w-[calc(100vw-2rem)] whitespace-normal rounded-sm border border-white/10 bg-navy-deep p-8 shadow-[0_18px_50px_rgba(10,24,38,0.35)] transition-all duration-200 invisible -translate-y-2 opacity-0 pointer-events-none group-data-[open]/menu:visible group-data-[open]/menu:translate-y-0 group-data-[open]/menu:opacity-100 group-data-[open]/menu:pointer-events-auto"
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-8">
-                    <div className="grid grid-cols-3 gap-4">
-                      {services.map((service) => (
-                        <Link
-                          key={service.slug}
-                          href={service.slug}
-                          className="block rounded-sm border border-white/10 bg-white/5 px-4 py-4 transition-all duration-200 hover:border-accent-red hover:bg-white/8"
-                        >
-                          <span className="block font-sans text-sm font-bold text-white">{service.name}</span>
-                          <span className="mt-1 block truncate text-xs text-gray-400">{service.description}</span>
-                        </Link>
-                      ))}
+                    <div>
+                      <div className="grid grid-cols-3 gap-4">
+                        {services.map((service) => (
+                          <Link
+                            key={service.slug}
+                            href={service.slug}
+                            className="block rounded-sm border border-white/10 bg-white/5 px-4 py-4 transition-all duration-200 hover:border-accent-red hover:bg-white/8"
+                          >
+                            <span className="block font-sans text-sm font-bold text-white">{service.name}</span>
+                            <span className="mt-1 block text-xs leading-5 text-gray-400">{service.description}</span>
+                          </Link>
+                        ))}
+                      </div>
+                      <p className="mt-6 border-t border-white/10 pt-5 text-xs leading-6 text-gray-300">
+                        <span className="mr-2 font-bold uppercase tracking-[0.16em] text-gray-400">Also</span>
+                        {moreServices.map((item, index) => (
+                          <span key={item.slug}>
+                            {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                            <Link href={item.slug} className="font-semibold text-gray-200 hover:text-white hover:underline">
+                              {item.name}
+                            </Link>
+                          </span>
+                        ))}
+                      </p>
                     </div>
                     <div className="flex flex-col justify-between rounded-sm border border-white/10 bg-white/6 p-8">
                       <div>
@@ -269,6 +270,17 @@ export const Navbar = () => {
                         <span className="mt-1 block text-xs text-gray-400">{service.description}</span>
                       </Link>
                     ))}
+                    <p className="px-1 pt-2 text-sm leading-7 text-gray-300">
+                      <span className="mr-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-400">Also</span>
+                      {moreServices.map((item, index) => (
+                        <span key={item.slug}>
+                          {index > 0 ? <span aria-hidden="true"> · </span> : null}
+                          <Link href={item.slug} className="font-semibold text-gray-200 underline-offset-4 hover:underline">
+                            {item.name}
+                          </Link>
+                        </span>
+                      ))}
+                    </p>
                   </div>
               </details>
 

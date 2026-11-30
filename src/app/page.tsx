@@ -16,31 +16,31 @@ import { ServiceAreaMap } from '@/components/maps/ServiceAreaMap';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 
 export const metadata = {
-  title: 'Construction Company & General Contractor in Los Angeles, CA | Red Stag Construction',
+  title: 'Luxury Home Builder & General Contractor in Los Angeles, CA | Red Stag Construction',
   description:
-    'Licensed GC in Los Angeles since 2011. Custom homes, ADUs, remodels, additions, hardscape, and fencing across Beverly Hills, Bel Air, and Malibu.',
+    'Luxury home builder and licensed general contractor in Los Angeles since 2011. Custom homes, major renovations, restoration and ground up development. CSLB #964664.',
   alternates: {
     canonical: 'https://redstagcc.com',
   },
   openGraph: {
-    title: 'Construction Company & General Contractor in Los Angeles, CA | Red Stag Construction',
+    title: 'Luxury Home Builder & General Contractor in Los Angeles, CA | Red Stag Construction',
     description:
-      'Licensed GC in Los Angeles since 2011. Custom homes, ADUs, remodels, additions, hardscape, and fencing across Beverly Hills, Bel Air, and Malibu.',
+      'Luxury home builder and licensed general contractor in Los Angeles since 2011. Custom homes, major renovations, restoration and ground up development. CSLB #964664.',
     url: 'https://redstagcc.com',
   },
 };
 
 export default function HomePage() {
+  // The work Red Stag leads with. Smaller scopes stay reachable from the
+  // Services menu and the general contracting page.
   const services = [
-    { slug: 'kitchen-remodel-los-angeles', title: 'Kitchen Remodel', imageSrc: '/images/services/kitchen.jpg' },
-    { slug: 'bathroom-remodel-los-angeles', title: 'Bathroom Remodel', imageSrc: '/images/services/bathroom.jpg' },
-    { slug: 'adu-contractor-los-angeles', title: 'ADU Construction', imageSrc: '/images/services/adu.jpg' },
-    { slug: 'custom-home-builder-los-angeles', title: 'Custom Home Build', imageSrc: '/images/services/custom.jpg' },
-    { slug: 'home-addition-contractor-los-angeles', title: 'Home Addition', imageSrc: '/images/services/home.jpg' },
-    { slug: 'general-contractor-los-angeles', title: 'General Contracting', imageSrc: '/images/services/general.jpg' },
-    { slug: 'hardscape-contractor-los-angeles', title: 'Hardscaping', imageSrc: '/images/services/hardscape.jpg' },
-    { slug: 'fence-company-los-angeles', title: 'Fencing & Gates', imageSrc: '/images/services/fence.jpg' },
-    { slug: 'window-replacement-los-angeles', title: 'Window Replacement', imageSrc: '/images/services/window.jpg' }
+    { slug: 'luxury-home-builder-los-angeles', title: 'Luxury Residential Construction', imageSrc: '/images/gallery/sunset-plaza-drive/front.jpg' },
+    { slug: 'custom-home-builder-los-angeles', title: 'Custom Homes', imageSrc: '/images/gallery/woodrow-willson-drive/exterior-2.jpg' },
+    { slug: 'luxury-home-remodeling-los-angeles', title: 'Major Renovations', imageSrc: '/images/gallery/kings-rd/living-2.jpg' },
+    { slug: 'real-estate-development-los-angeles', title: 'Ground Up Construction and Development', imageSrc: '/images/gallery/brooklawn-drive/rooftop.jpg' },
+    { slug: 'architectural-restoration-los-angeles', title: 'Architectural Restoration and Craftsmanship', imageSrc: '/images/gallery/kings-rd/front.jpg' },
+    { slug: 'construction-management-los-angeles', title: 'Full-Scale Project Management', imageSrc: '/images/gallery/western-residence/912a0304-hdr.jpg' },
+    { slug: 'general-contractor-los-angeles', title: 'Design-Build General Contracting', imageSrc: '/images/gallery/kings-rd/stairs.jpg' },
   ];
 
   const reviews: Review[] = [
@@ -182,9 +182,9 @@ export default function HomePage() {
     url: 'https://redstagcc.com/images/projects/trousdale-after.jpg',
     width: 1920,
     height: 1080,
-    name: 'Beverly Hills Estate Renovation by Red Stag Construction Los Angeles',
+    name: 'Sunset Plaza Drive whole home renovation by Red Stag Construction, Los Angeles',
     description:
-      'Premium general contractor project in Beverly Hills California featuring custom exterior renovation pool deck and hardscaping by Red Stag Construction.',
+      'Rear elevation, lawn and pool of a whole home renovation on Sunset Plaza Drive in Los Angeles, built by Red Stag Construction.',
     author: {
       '@type': 'Organization',
       name: 'Red Stag Construction',
@@ -204,9 +204,9 @@ export default function HomePage() {
       {/* SECTION 1 */}
       <ParallaxHero 
         imageSrc="/images/projects/trousdale-after.jpg"
-        imageAlt="Modern custom home construction project in Los Angeles"
-        h1Text="Construction Company & General Contractor in Los Angeles, CA"
-        h2Text="Design-Build Specialists — Custom Homes, ADUs, Kitchen and Bathroom Remodels, and High-End Construction Across Greater Los Angeles"
+        imageAlt="Rear of a white two-story house with a lawn, hedges and a swimming pool"
+        h1Text="Luxury Home Builder and General Contractor in Los Angeles, CA"
+        h2Text="Custom homes, estate renovations, architectural restoration and ground up development, designed, permitted and built by one licensed construction company."
         ctaText="Get a Free Estimate"
         ctaHref="/contact"
         phoneNumber="(323) 922-4235"
@@ -219,7 +219,7 @@ export default function HomePage() {
       <TrustBar />
 
       {/* SECTION 3 */}
-      <ServicesGrid services={services} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" />
+      <ServicesGrid services={services} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" />
 
       {/* SECTION 4 */}
       <SplitBreak />

@@ -45,6 +45,9 @@ const staticPages: SearchDoc[] = [
 
 // Professional services with their own standalone pages.
 const proServiceDocs: SearchDoc[] = [
+  { title: 'Luxury Home Builder in Los Angeles, CA', url: '/luxury-home-builder-los-angeles', type: 'Service', description: 'Estates, hillside homes and large residences built by one licensed design-build team.', keywords: 'luxury home builder estate hillside high end residential construction service' },
+  { title: 'Luxury Home Remodeling in Los Angeles, CA', url: '/luxury-home-remodeling-los-angeles', type: 'Service', description: 'Whole house remodels and major renovations: structure, systems, interiors and grounds.', keywords: 'luxury remodeling whole house remodel major renovation service' },
+  { title: 'Architectural Restoration and Custom Craftsmanship', url: '/architectural-restoration-los-angeles', type: 'Service', description: 'Restoration of period homes and older buildings, with custom millwork, stone, plaster and metalwork.', keywords: 'architectural restoration historic period home millwork craftsmanship adaptive reuse service' },
   { title: 'Construction Management in Los Angeles, CA', url: '/construction-management-los-angeles', type: 'Service', description: 'Budgets, bids, permits, schedule and daily site supervision. Typical fees 5% to 15% of construction cost.', keywords: 'construction management manager owner rep cm fee service' },
   { title: 'Real Estate Development Services in Los Angeles, CA', url: '/real-estate-development-los-angeles', type: 'Service', description: 'Feasibility, entitlements, design team, budget and construction for homes, ADUs, SB 9 and small lot projects.', keywords: 'development developer feasibility entitlements sb 9 lot split small lot investor service' },
 ];

@@ -19,7 +19,7 @@ export default function About() {
       <ParallaxHero 
         imageSrc="/images/hero/hero-main.jpg" 
         imageAlt="Red Stag Construction Company Team Los Angeles"
-        h1Text="About Red Stag Construction — Licensed General Contractor in Los Angeles"
+        h1Text="About Red Stag Construction, Licensed General Contractor in Los Angeles"
         h2Text="The team behind Los Angeles most demanding construction projects."
         ctaText="Get a Free Estimate"
         ctaHref="/contact"

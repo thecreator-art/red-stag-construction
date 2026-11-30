@@ -14,7 +14,7 @@ export interface ServicesGridProps {
 
 export const ServicesGrid = ({ services, className = '' }: ServicesGridProps) => {
   return (
-    <div className={`grid grid-cols-2 gap-0 lg:grid-cols-5 ${className}`}>
+    <div className={`grid gap-0 ${className || 'grid-cols-2 lg:grid-cols-4'}`}>
       {services.map((service, idx) => (
         <Link
           key={service.slug}
@@ -25,7 +25,7 @@ export const ServicesGrid = ({ services, className = '' }: ServicesGridProps) =>
             src={service.imageSrc}
             alt={service.title}
             fill
-            sizes="(max-width: 768px) 50vw, 20vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-all duration-300 group-hover:scale-105"
           />
 

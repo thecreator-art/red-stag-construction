@@ -5,9 +5,10 @@ export const SplitBreakCTA = () => {
     <section className="relative z-20 flex w-full items-center justify-center overflow-hidden border-y border-gray-900 px-6 py-12 shadow-[0_20px_50px_rgba(0,0,0,0.5)] md:py-16">
       {/* Background Image Loading Payload */}
       <div className="absolute inset-0 -z-20">
-        <img 
-          src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000" 
-          alt="Luxury Construction Framework"
+<img
+          src="/images/gallery/western-residence/912a0361-hdr.jpg"
+          alt=""
+          sizes="100vw"
           className="w-full h-full object-cover object-center filter grayscale contrast-125"
         />
       </div>

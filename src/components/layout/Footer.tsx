@@ -25,7 +25,7 @@ export const Footer = () => {
                     One team. One contract. Built to finish right.
                   </h2>
                   <p className="mt-3 max-w-2xl text-base leading-7 text-gray-300 md:text-lg">
-                    Red Stag manages design, permits, and construction across Greater Los Angeles for custom homes, additions, ADUs, kitchens, bathrooms, and full-property renovations.
+                    Red Stag manages design, permits and construction across Greater Los Angeles for custom homes, estate renovations, architectural restoration and ground up development.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -49,7 +49,7 @@ export const Footer = () => {
       </section>
 
       <div className="container mx-auto px-4 pt-16 pb-10">
-        <div className="grid grid-cols-1 gap-12 mb-16 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 mb-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1fr_1fr]">
           {/* Brand Info */}
           <div>
             <Link href="/" className="block mb-6">
@@ -67,7 +67,7 @@ export const Footer = () => {
             <div className="space-y-2 text-sm text-gray-400">
               <p className="font-semibold text-white">License #964664</p>
               <p>Est. 2011</p>
-              <p>Licensed General Contractor - State of California</p>
+              <p>Licensed General Contractor, State of California</p>
               <a
                 href="https://www.cslb.ca.gov"
                 target="_blank"
@@ -130,6 +130,20 @@ export const Footer = () => {
                 <span>Mon-Sat 8AM-6PM</span>
               </p>
             </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="text-accent-red text-lg mb-6 font-bold uppercase tracking-wider">Services</h3>
+            <ul className="space-y-3 text-sm font-semibold">
+              <li><Link href="/luxury-home-builder-los-angeles" className="hover:text-white text-gray-400 transition-colors">Luxury Home Building</Link></li>
+              <li><Link href="/custom-home-builder-los-angeles" className="hover:text-white text-gray-400 transition-colors">Custom Homes</Link></li>
+              <li><Link href="/luxury-home-remodeling-los-angeles" className="hover:text-white text-gray-400 transition-colors">Major Renovations</Link></li>
+              <li><Link href="/real-estate-development-los-angeles" className="hover:text-white text-gray-400 transition-colors">Development Services</Link></li>
+              <li><Link href="/architectural-restoration-los-angeles" className="hover:text-white text-gray-400 transition-colors">Architectural Restoration</Link></li>
+              <li><Link href="/construction-management-los-angeles" className="hover:text-white text-gray-400 transition-colors">Construction Management</Link></li>
+              <li><Link href="/general-contractor-los-angeles" className="hover:text-white text-gray-400 transition-colors">General Contracting</Link></li>
+            </ul>
           </div>
 
           {/* Quick Links */}

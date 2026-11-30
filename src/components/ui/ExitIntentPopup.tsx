@@ -26,9 +26,9 @@ export const ExitIntentPopup = () => {
           />
         </div>
 
-        <h2 id="exit-popup-title" className="text-3xl font-serif font-bold text-center text-white mb-3 leading-tight">Before You Go — Get a Free Estimate</h2>
+        <h2 id="exit-popup-title" className="text-3xl font-serif font-bold text-center text-white mb-3 leading-tight">Before You Go, Get a Free Estimate</h2>
         <p className="mb-6 text-center text-sm leading-relaxed text-gray-300">
-          Design-build specialists serving Greater Los Angeles since 2011. Leave your name and number and our team will call you back — usually same day.
+          Design-build specialists serving Greater Los Angeles since 2011. Leave your name and number and our team will call you back, usually the same day.
         </p>
         
         <form data-lead-form data-extra='{"formContext":"Exit Intent Action - High Priority","source":"Exit Popup Form"}' className="relative z-[1] space-y-4">
