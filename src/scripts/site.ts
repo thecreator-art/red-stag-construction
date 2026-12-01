@@ -3,10 +3,14 @@
 
 import { rankDocs, type SearchDoc } from '../lib/searchRank';
 
-const WEBHOOK_URL =
-  'https://services.leadconnectorhq.com/hooks/9in8SPNBkkEtL4Iq1Xne/webhook-trigger/cc074b4f-2041-4991-a61d-99eb8ecb8df2';
 const GA_ID = 'G-6BJ4K8SE7P';
-const CHAT_WIDGET_ID = '6a7a471e9f377fcb653bc568';
+
+// Leads go to Web3Forms, which emails them to the inboxes set on the
+// "Red Stag Construction" form in the Vaultio Web3Forms account. The access
+// key is public by design; it comes from PUBLIC_WEB3FORMS_KEY at build time.
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const WEB3FORMS_KEY = (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) ?? '';
+const COMPANY = 'Red Stag Construction';
 
 type Gtag = (...args: unknown[]) => void;
 const w = window as Window & { dataLayer?: unknown[]; gtag?: Gtag };
@@ -36,84 +40,153 @@ document.addEventListener('click', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
-/* Third-party scripts: load on first interaction, or after a delay.   */
-/* Keeps Google Analytics and the chat widget off the critical path.   */
+/* Google Analytics loads on first interaction, or after a delay, so  */
+/* it stays off the critical path.                                     */
 /* ------------------------------------------------------------------ */
-let thirdPartyLoaded = false;
-const loadThirdParty = () => {
-  if (thirdPartyLoaded) return;
-  thirdPartyLoaded = true;
-
+let analyticsLoaded = false;
+const loadAnalytics = () => {
+  if (analyticsLoaded) return;
+  analyticsLoaded = true;
   const ga = document.createElement('script');
   ga.async = true;
   ga.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(ga);
-
-  // GoHighLevel chat widget (also serves A2P verification).
-  const chat = document.createElement('script');
-  chat.src = 'https://widgets.leadconnectorhq.com/loader.js';
-  chat.dataset.resourcesUrl = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
-  chat.dataset.widgetId = CHAT_WIDGET_ID;
-  chat.dataset.source = 'WEB_USER';
-  document.body.appendChild(chat);
-  keepChatWidgetClearOfStickyBar();
 };
 (['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'] as const).forEach((type) =>
-  window.addEventListener(type, loadThirdParty, { once: true, passive: true })
+  window.addEventListener(type, loadAnalytics, { once: true, passive: true })
 );
-window.addEventListener('load', () => window.setTimeout(loadThirdParty, 12000));
+window.addEventListener('load', () => window.setTimeout(loadAnalytics, 12000));
 
-/**
- * The chat bubble is `position: fixed; bottom: 20px` inside a shadow root. On
- * phones that lands on the sticky call bar's "Get Estimate" button. Global CSS
- * cannot reach it and its 0.2s transition keeps `bottom` pinned, so both are
- * set inline and re-applied whenever the widget resets them.
- */
-function keepChatWidgetClearOfStickyBar() {
-  const selectors = ['#lc_text-widget', '#lc_text-widget--btn'];
-  const offset = '76px';
-  const mobile = window.matchMedia('(max-width: 767px)');
-  let frame = 0;
-
-  const targets = () => {
-    const root = $('chat-widget')?.shadowRoot;
-    if (!root) return [] as HTMLElement[];
-    return selectors.map((sel) => root.querySelector<HTMLElement>(sel)).filter((el): el is HTMLElement => Boolean(el));
-  };
-
-  const sync = () => {
-    const elements = targets();
-    if (elements.length === 0) return false;
-    elements.forEach((el) => {
-      if (mobile.matches) {
-        if (el.style.getPropertyValue('transition') !== 'none') el.style.setProperty('transition', 'none', 'important');
-        if (el.style.getPropertyValue('bottom') !== offset) el.style.setProperty('bottom', offset, 'important');
-      } else if (el.style.getPropertyPriority('bottom') === 'important') {
-        el.style.removeProperty('bottom');
-        el.style.removeProperty('transition');
-      }
-    });
-    return true;
-  };
-
-  const schedule = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(sync);
-  };
-
-  const start = () => {
-    if (!sync()) return false;
-    const observer = new MutationObserver(schedule);
-    targets().forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ['style'] }));
-    mobile.addEventListener('change', schedule);
-    return true;
-  };
-
-  const retry = window.setInterval(() => {
-    if (start()) window.clearInterval(retry);
-  }, 300);
-  window.setTimeout(() => window.clearInterval(retry), 30000);
+/* ------------------------------------------------------------------ */
+/* Visit attribution, recorded on every page and sent with each lead.  */
+/* First touch (landing page, referrer, campaign tags, click ID) is    */
+/* kept for 30 days; the list of pages viewed is kept for the visit.   */
+/* ------------------------------------------------------------------ */
+interface FirstTouch {
+  landing: string;
+  referrer: string;
+  utm: Record<string, string>;
+  clickId: string;
+  at: number;
 }
+
+const ATTR_KEY = 'redstag_first_touch';
+const PAGES_KEY = 'redstag_pages';
+const THIRTY_DAYS = 30 * 864e5;
+
+const store = {
+  get(area: Storage | undefined, key: string) {
+    try {
+      return area?.getItem(key) ?? null;
+    } catch {
+      return null;
+    }
+  },
+  set(area: Storage | undefined, key: string, value: string) {
+    try {
+      area?.setItem(key, value);
+    } catch {
+      /* private mode or storage blocked */
+    }
+  },
+};
+const local = (() => {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+})();
+const session = (() => {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+})();
+
+const readTouch = (): FirstTouch | null => {
+  try {
+    const touch = JSON.parse(store.get(local, ATTR_KEY) || 'null') as FirstTouch | null;
+    return touch && Date.now() - touch.at < THIRTY_DAYS ? touch : null;
+  } catch {
+    return null;
+  }
+};
+
+(() => {
+  const params = new URLSearchParams(location.search);
+  const utm: Record<string, string> = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((key) => {
+    const value = params.get(key);
+    if (value) utm[key] = value.slice(0, 120);
+  });
+  const clickKey = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'].find((key) => params.get(key));
+  const clickId = clickKey ? `${clickKey}=${params.get(clickKey)!.slice(0, 200)}` : '';
+  const externalReferrer = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '';
+
+  // A new campaign visit replaces the stored first touch; otherwise keep it.
+  if (!readTouch() || Object.keys(utm).length || clickId) {
+    const touch: FirstTouch = {
+      landing: location.pathname + location.search,
+      referrer: externalReferrer,
+      utm,
+      clickId,
+      at: Date.now(),
+    };
+    store.set(local, ATTR_KEY, JSON.stringify(touch));
+  }
+
+  const pages = (store.get(session, PAGES_KEY) || '').split('\n').filter(Boolean);
+  if (pages[pages.length - 1] !== location.pathname) pages.push(location.pathname);
+  store.set(session, PAGES_KEY, pages.slice(-30).join('\n'));
+})();
+
+const leadSource = (touch: FirstTouch | null) => {
+  const utm = touch?.utm ?? {};
+  const source = (utm.utm_source || '').toLowerCase();
+  const medium = (utm.utm_medium || '').toLowerCase();
+  const campaign = (utm.utm_campaign || '').toLowerCase();
+  const click = touch?.clickId ?? '';
+  const ref = (() => {
+    try {
+      return touch?.referrer ? new URL(touch.referrer).hostname.replace(/^www\./, '') : '';
+    } catch {
+      return '';
+    }
+  })();
+
+  if (/^(gclid|gbraid|wbraid)=/.test(click) || (source === 'google' && /cpc|ppc|paid/.test(medium))) return 'Google Ads';
+  if (/^fbclid=/.test(click) && /cpc|paid|ads?/.test(medium)) return 'Meta Ads';
+  if (/facebook|instagram|meta|fb|ig/.test(source) && /cpc|paid|ads?/.test(medium)) return 'Meta Ads';
+  if (/^msclkid=/.test(click)) return 'Microsoft Ads';
+  if (campaign === 'gbp' || /business.?profile|gbp/.test(source)) return 'Google Business Profile';
+  if (source) return utm.utm_source;
+  if (/^fbclid=/.test(click)) return 'Facebook';
+  if (/(^|\.)google\./.test(ref)) return 'Google Organic';
+  if (/bing\.com|duckduckgo\.com|yahoo\.com/.test(ref)) return 'Search Organic';
+  if (/chatgpt\.com|openai\.com/.test(ref)) return 'ChatGPT';
+  if (/perplexity\.ai/.test(ref)) return 'Perplexity';
+  if (/gemini\.google|claude\.ai|copilot\.microsoft/.test(ref)) return 'AI Assistant';
+  if (/facebook\.com|instagram\.com|yelp\.com|houzz\.com|nextdoor\.com/.test(ref)) return ref.split('.')[0].replace(/^./, (c) => c.toUpperCase());
+  if (ref) return `Referral (${ref})`;
+  return 'Direct';
+};
+
+const deviceLabel = () => {
+  const ua = navigator.userAgent;
+  const type = /iPad|Tablet/i.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
+  const os = /iPhone|iPad|iPod/.test(ua)
+    ? 'iOS'
+    : /Android/.test(ua)
+      ? 'Android'
+      : /Mac OS X/.test(ua)
+        ? 'macOS'
+        : /Windows/.test(ua)
+          ? 'Windows'
+          : 'Other';
+  return `${type}, ${os}, ${window.innerWidth}x${window.innerHeight}`;
+};
 
 /* ------------------------------------------------------------------ */
 /* The italic headline face is only used below the fold: add it late.  */
@@ -190,6 +263,16 @@ document.addEventListener('input', (event) => {
   field.removeAttribute('aria-invalid');
 });
 
+// Form field names in the markup, mapped to the labels used in the lead email.
+const FIELD_LABELS: Record<string, string> = {
+  fullName: 'name',
+  phone: 'phone',
+  email: 'email',
+  projectType: 'project_type',
+  city: 'city',
+  message: 'message',
+};
+
 document.addEventListener('submit', async (event) => {
   const form = (event.target as Element).closest?.<HTMLFormElement>('form[data-lead-form]');
   if (!form) return;
@@ -197,7 +280,7 @@ document.addEventListener('submit', async (event) => {
   if (form.dataset.busy) return;
 
   const data = new FormData(form);
-  if (data.get('_honey')) return; // bots only
+  if (String(data.get('botcheck') || '').trim()) return; // bots only
 
   let valid = true;
   $$<HTMLInputElement>('[required]', form).forEach((field) => {
@@ -212,11 +295,37 @@ document.addEventListener('submit', async (event) => {
   });
   if (!valid) return;
 
-  const payload: Record<string, string> = {};
+  const touch = readTouch();
+  const source = leadSource(touch);
+  const formName = form.dataset.formName || 'Website form';
+  const pages = (store.get(session, PAGES_KEY) || location.pathname).split('\n').filter(Boolean);
+  const campaignTags = Object.entries(touch?.utm ?? {})
+    .map(([key, value]) => `${key}=${value}`)
+    .join(', ');
+
+  const payload: Record<string, string | boolean> = {
+    access_key: WEB3FORMS_KEY,
+    subject: `New Lead: ${COMPANY} (${source})`,
+    from_name: 'Vaultio',
+    botcheck: false,
+  };
   data.forEach((value, key) => {
-    if (key !== '_honey') payload[key] = String(value);
+    const text = String(value).trim();
+    if (!text || key === 'botcheck' || key === 'source') return;
+    payload[FIELD_LABELS[key] ?? key] = text;
   });
-  Object.assign(payload, JSON.parse(form.dataset.extra || '{}'));
+  if (payload.email) payload.replyto = payload.email;
+  Object.assign(payload, {
+    lead_source: source,
+    form_used: formName,
+    submitted_from: location.pathname,
+    landing_page: touch?.landing || location.pathname,
+    referrer: touch?.referrer || '(none)',
+    campaign_tags: campaignTags || '(none)',
+    ad_click_id: touch?.clickId || '(none)',
+    pages_viewed: pages.join(' > '),
+    device: deviceLabel(),
+  });
 
   const button = $<HTMLButtonElement>('button[type="submit"]', form);
   const idleLabel = button?.textContent ?? '';
@@ -234,20 +343,26 @@ document.addEventListener('submit', async (event) => {
   if (formError) formError.hidden = true;
 
   try {
-    const response = await fetch(WEBHOOK_URL, {
+    if (!WEB3FORMS_KEY) throw new Error('Missing PUBLIC_WEB3FORMS_KEY');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+    const response = await fetch(WEB3FORMS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
-    if (!response.ok) throw new Error('Lead submission failed');
+    window.clearTimeout(timer);
+    const result = (await response.json().catch(() => ({}))) as { success?: boolean };
+    if (!response.ok || result.success !== true) throw new Error('Lead submission failed');
 
-    if (form.dataset.gtagService) {
-      w.gtag?.('event', 'contact_form_submitted', {
-        service_type: payload.projectType || form.dataset.gtagService,
-        city: payload.city || 'Los Angeles',
-        page_location: location.href,
-      });
-    }
+    // Counted only after Web3Forms confirms the email was sent.
+    w.gtag?.('event', 'generate_lead', {
+      form_name: formName,
+      lead_source: source,
+      service_type: String(payload.project_type || ''),
+      page_location: location.href,
+    });
     location.assign('/thank-you');
   } catch {
     if (formError) formError.hidden = false;

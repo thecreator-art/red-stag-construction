@@ -2,9 +2,9 @@
 
 export const BlogSidebarLeadForm = ({ source }: { source: string }) => {
   return (
-    <form data-lead-form className="mt-4 space-y-4">
+    <form data-lead-form data-form-name="Article sidebar form" className="mt-4 space-y-4">
       <input type="hidden" name="source" value={source} />
-      <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div>
         <label htmlFor="blog-sidebar-name" className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-text-dark">
           Name

@@ -66,11 +66,10 @@ export const ParallaxHero = ({
 
         <form
           data-lead-form
-          data-extra='{"source":"Homepage Quick Quote"}'
-          data-gtag-service="Quick Quote"
+          data-form-name="Quick quote (top of page)"
           className="relative z-20 mb-8 w-full max-w-6xl rounded-sm border border-white/25 bg-white/95 px-4 py-3 text-left shadow-[0_18px_50px_rgba(10,24,38,0.28)] backdrop-blur-sm md:px-5 md:py-4"
         >
-          <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+          <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="grid gap-3 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center">
             <div className="flex items-center px-2 text-center lg:text-left">
               <h3 className="font-serif text-3xl font-bold text-[#1A1A1A]">

@@ -3,7 +3,7 @@
 
 export const ExitIntentPopup = () => {
   return (
-    // z sits above the GoHighLevel chat widget (z-index 99999999) so the modal is not covered.
+    // Very high z-index so nothing else on the page can cover the modal.
     <div data-exit-popup hidden role="dialog" aria-modal="true" aria-labelledby="exit-popup-title" className="fixed inset-0 z-[100000000] flex items-center justify-center bg-navy-deep/80 p-4 backdrop-blur-sm">
       <div className="relative z-[1] w-full max-w-lg rounded-sm border-t-4 border-accent-red bg-navy-deep p-8 shadow-2xl duration-300">
         
@@ -31,7 +31,7 @@ export const ExitIntentPopup = () => {
           Design-build specialists serving Greater Los Angeles since 2011. Leave your name and number and our team will call you back, usually the same day.
         </p>
         
-        <form data-lead-form data-extra='{"formContext":"Exit Intent Action - High Priority","source":"Exit Popup Form"}' className="relative z-[1] space-y-4">
+        <form data-lead-form data-form-name="Exit popup" className="relative z-[1] space-y-4">
           <div data-form-error hidden className="p-4 bg-red-900/40 border-l-4 border-accent-red text-white text-sm text-center">
             Error contacting servers. Please call us directly at{' '}
             <a href="tel:3239224235" className="font-semibold underline hover:text-accent-red">
@@ -40,7 +40,7 @@ export const ExitIntentPopup = () => {
             .
           </div>
           {/* Honeypot Security Payload */}
-          <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+          <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <div>
             <input required type="text" name="fullName" data-label="Full Name" aria-label="Full Name" placeholder="Full Name" className="w-full rounded-sm border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-gray-400 transition-colors focus:border-accent-red focus:outline-none focus:ring-2 focus:ring-accent-red/20" />
