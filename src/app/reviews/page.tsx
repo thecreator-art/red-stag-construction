@@ -17,7 +17,7 @@ export default function Reviews() {
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
-      "reviewCount": "142"
+      "reviewCount": "10"
     }
   };
 

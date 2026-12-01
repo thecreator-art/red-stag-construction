@@ -1,6 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+// Sister companies under the same ownership. Each links to its own live site.
+const sisterCompanies = [
+  { name: 'Red Stag Outdoor', trade: 'Fences, decks and gates', href: 'https://redstagoutdoor.com' },
+  { name: 'Red Stag Windows & Doors', trade: 'Window and door installation', href: 'https://www.redstagwindows.com' },
+  { name: 'Red Stag Handyman', trade: 'Repairs and handyman services', href: 'https://www.redstagrepair.com' },
+  { name: 'Red Stag Painting', trade: 'Interior and exterior painting', href: 'https://www.redstagpainters.com' },
+  { name: 'Red Stag Flooring', trade: 'Flooring installation', href: 'https://www.redstagflooring.com' },
+];
+
 export const Footer = () => {
   return (
     <footer className="mt-auto bg-navy-deep text-white border-t-4 border-accent-red">
@@ -169,6 +178,27 @@ export const Footer = () => {
               <li><Link href="/for-real-estate-agents" className="hover:text-white text-gray-400 transition-colors">For Real Estate Agents</Link></li>
             </ul>
           </div>
+        </div>
+
+        {/* Sister companies */}
+        <div className="mb-10 border-t border-gray-800 pt-8">
+          <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-accent-red">Red Stag Companies</h3>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-4 text-sm sm:grid-cols-2 lg:grid-cols-5">
+            {sisterCompanies.map((company) => (
+              <li key={company.href}>
+                <a
+                  href={company.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-semibold text-white transition-colors hover:text-accent-red"
+                >
+                  {company.name}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <span className="mt-0.5 block text-xs text-gray-400">{company.trade}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Copyright & Legal */}
