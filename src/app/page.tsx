@@ -160,7 +160,14 @@ export default function HomePage() {
       "https://www.brownbook.net/business/56047938/red-stag-construction",
       "https://www.brownbook.net/business/56047939/red-stag-construction",
       "https://www.brownbook.net/business/56047940/red-stag-construction",
-      "https://www.brownbook.net/business/56047941/red-stag-construction"
+      "https://www.brownbook.net/business/56047941/red-stag-construction",
+      "https://sites.google.com/view/redstagconstruction",
+      "https://www.google.com/maps/d/viewer?mid=18lPjlEm8LCfL_2ch7dwmyozR_Ss1_Pc",
+      "https://docs.google.com/drawings/d/e/2PACX-1vQ-Eu72h6m9X_On_sIcTiBeKAHrGBALlBA_Lxh4k-9UST9YPoYdzxTcGYGYhQN7kAAUTCvRXsKOH7BG/pub?w=960&h=720",
+      "https://docs.google.com/document/d/1Q8u0r1r7No6TgV0HGDm__ojaJ5PS6hiN7RODWOJpJYc/edit",
+      "https://docs.google.com/spreadsheets/d/1C1e59DWqii-0HobgkMCFsIn8T7Cab38iSfz0Ht5tiCk/edit",
+      "https://docs.google.com/presentation/d/1YGWEto53ioqohVEHxfIrvF6i8IBkx7_Qi5WNaqi_64U/edit",
+      "https://drive.google.com/drive/folders/18w5beRJefi2z0Gcxbahn9tis-thfj2Rz"
 ],
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
