@@ -41,7 +41,9 @@ async function prepare(src, quality = QUALITY, format = 'webp') {
   }
 
   const stat = statSync(file);
-  const key = createHash('sha1').update(`${src}:${stat.size}:${stat.mtimeMs}:${quality}:${format}`).digest('hex').slice(0, 12);
+  // Content hash, not file times: names must stay identical across deploys,
+  // or a page opened before a deploy asks for images the new deploy renamed.
+  const key = createHash('sha1').update(readFileSync(file)).update(`:${quality}:${format}`).digest('hex').slice(0, 12);
   const base = src.replace(/^\/images\//, '').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
 
   const metaFile = join(CACHE, `${key}.json`);

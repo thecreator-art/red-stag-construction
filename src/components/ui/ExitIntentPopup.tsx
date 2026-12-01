@@ -22,6 +22,7 @@ export const ExitIntentPopup = () => {
           <img
             src="/images/logo/logo-primary.png"
             alt="Red Stag Construction Corporation"
+            sizes="(max-width: 767px) 100px, 120px"
             className="h-16 w-auto object-contain md:h-20"
           />
         </div>
