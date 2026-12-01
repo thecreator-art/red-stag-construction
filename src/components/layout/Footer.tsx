@@ -231,7 +231,7 @@ export const Footer = () => {
               alt=""
               className="h-20 w-20 flex-none object-contain max-[600px]:h-16 max-[600px]:w-16"
             />
-            <span className="font-serif text-5xl font-extrabold leading-none tracking-[-0.035em] text-white transition-colors duration-200 group-hover/vaultio:text-[#E94545] group-focus-visible/vaultio:text-[#E94545] group-active/vaultio:text-[#E94545] max-[600px]:text-[40px]">
+            <span className="font-sans text-5xl font-extrabold leading-none tracking-[-0.04em] text-white transition-colors duration-200 group-hover/vaultio:text-[#E94545] group-focus-visible/vaultio:text-[#E94545] group-active/vaultio:text-[#E94545] max-[600px]:text-[40px]">
               Vaultio
             </span>
             <span className="sr-only"> (opens in a new tab)</span>
