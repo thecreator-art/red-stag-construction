@@ -211,24 +211,30 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-gray-800 pt-8">
+        {/* Vaultio credit: house standard (copied from the Blended Commercial Cleaning build) */}
+        <div className="mt-8 border-t border-gray-800 py-7 text-center print:hidden">
+          <p className="mb-3 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-gray-400">
+            Contractor Marketing &amp; Website by
+          </p>
           <a
-            href="https://www.vaultio.co"
+            href="https://vaultio.co/ConstructionMarketing"
             target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-2 text-center text-sm text-gray-400 transition-colors hover:text-white md:flex-row md:gap-3"
+            rel="noopener"
+            className="group/vaultio inline-flex max-w-full items-center justify-center gap-3.5 text-white max-[600px]:gap-3"
           >
-            <span>Web Design and Digital Marketing by</span>
-            <span className="flex items-center gap-1.5">
-              <Image
-                src="/images/footer/vaultio-logo.png"
-                alt="Vaultio"
-                width={48}
-                height={48}
-                className="h-11 w-11 object-contain"
-              />
-              <span className="font-semibold text-white">Vaultio</span>
+            <img
+              src="/images/footer/vaultio-mark-160.webp"
+              srcSet="/images/footer/vaultio-mark-160.webp 160w, /images/footer/vaultio-mark-320.webp 320w"
+              sizes="(max-width: 600px) 64px, 80px"
+              width={160}
+              height={160}
+              alt=""
+              className="h-20 w-20 flex-none object-contain max-[600px]:h-16 max-[600px]:w-16"
+            />
+            <span className="font-serif text-5xl font-extrabold leading-none tracking-[-0.035em] text-white transition-colors duration-200 group-hover/vaultio:text-[#E94545] group-focus-visible/vaultio:text-[#E94545] group-active/vaultio:text-[#E94545] max-[600px]:text-[40px]">
+              Vaultio
             </span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>
